@@ -53,10 +53,10 @@ public class ActorResource {
   @Operation(summary = "Create a new actor")
   public Response create(@Valid ActorRequest dto, @Context UriInfo uriInfo) {
     var actor = new Actor();
-    actor.setFirstName(dto.firstName());
-    actor.setLastName(dto.lastName());
+    actor.firstName = dto.firstName();
+    actor.lastName = dto.lastName();
     actor.persist();
-    var uri = uriInfo.getAbsolutePathBuilder().path(actor.getId().toString()).build();
+    var uri = uriInfo.getAbsolutePathBuilder().path(actor.id.toString()).build();
     return Response.created(uri).entity(ActorResponse.from(actor)).build();
   }
 
@@ -66,9 +66,9 @@ public class ActorResource {
   public ActorResponse update(@PathParam("id") int id, @Valid ActorRequest dto) {
     Optional<Actor> opt = Actor.findByIdOptional(id);
     var actor = opt.orElseThrow(NotFoundException::new);
-    actor.setFirstName(dto.firstName());
-    actor.setLastName(dto.lastName());
-    actor.setLastUpdate(Instant.now());
+    actor.firstName = dto.firstName();
+    actor.lastName = dto.lastName();
+    actor.lastUpdate = Instant.now();
     return ActorResponse.from(actor);
   }
 

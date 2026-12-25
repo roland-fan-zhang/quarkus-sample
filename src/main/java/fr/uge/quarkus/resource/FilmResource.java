@@ -55,7 +55,7 @@ public class FilmResource {
     var film = new Film();
     applyRequest(film, dto);
     film.persist();
-    var uri = uriInfo.getAbsolutePathBuilder().path(film.getId().toString()).build();
+    var uri = uriInfo.getAbsolutePathBuilder().path(film.id.toString()).build();
     return Response.created(uri).entity(FilmResponse.from(film)).build();
   }
 
@@ -65,7 +65,7 @@ public class FilmResource {
   public FilmResponse update(@PathParam("id") int id, @Valid FilmRequest dto) {
     var film = Film.<Film>findByIdOptional(id).orElseThrow(NotFoundException::new);
     applyRequest(film, dto);
-    film.setLastUpdate(Instant.now());
+    film.lastUpdate = Instant.now();
     return FilmResponse.from(film);
   }
 
@@ -79,15 +79,15 @@ public class FilmResource {
   }
 
   private void applyRequest(Film film, FilmRequest dto) {
-    film.setTitle(dto.title());
-    film.setDescription(dto.description());
-    film.setReleaseYear(dto.releaseYear());
-    film.setLanguageId(dto.languageId());
-    film.setRentalDuration(dto.rentalDuration() != null ? dto.rentalDuration() : Film.DEFAULT_RENTAL_DURATION);
-    film.setRentalRate(dto.rentalRate() != null ? dto.rentalRate() : Film.DEFAULT_RENTAL_RATE);
-    film.setLength(dto.length());
-    film.setReplacementCost(dto.replacementCost() != null ? dto.replacementCost() : Film.DEFAULT_REPLACEMENT_COST);
-    film.setRating(dto.rating() != null ? dto.rating() : Film.DEFAULT_RATING);
-    film.setSpecialFeatures(dto.specialFeatures());
+    film.title = dto.title();
+    film.description = dto.description();
+    film.releaseYear = dto.releaseYear();
+    film.languageId = dto.languageId();
+    film.rentalDuration = dto.rentalDuration() != null ? dto.rentalDuration() : Film.DEFAULT_RENTAL_DURATION;
+    film.rentalRate = dto.rentalRate() != null ? dto.rentalRate() : Film.DEFAULT_RENTAL_RATE;
+    film.length = dto.length();
+    film.replacementCost = dto.replacementCost() != null ? dto.replacementCost() : Film.DEFAULT_REPLACEMENT_COST;
+    film.rating = dto.rating() != null ? dto.rating() : Film.DEFAULT_RATING;
+    film.specialFeatures = dto.specialFeatures();
   }
 }

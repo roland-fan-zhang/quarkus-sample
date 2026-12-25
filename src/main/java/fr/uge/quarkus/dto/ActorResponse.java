@@ -9,6 +9,6 @@ public record ActorResponse(
     Instant lastUpdate
 ) {
   public static ActorResponse from(Actor actor) {
-    return new ActorResponse(actor.getFirstName(), actor.getLastName(), actor.getLastUpdate());
+    return new ActorResponse(actor.firstName, actor.lastName, actor.lastUpdate);
   }
 }

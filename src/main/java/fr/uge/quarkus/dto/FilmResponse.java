@@ -16,14 +16,14 @@ public record FilmResponse(
 
   public static FilmResponse from(Film film) {
     return new FilmResponse(
-        film.getTitle(),
-        film.getDescription(),
-        film.getReleaseYear(),
-        film.getRentalDuration(),
-        film.getRentalRate(),
-        film.getLength(),
-        film.getRating(),
-        film.getSpecialFeatures()
+        film.title,
+        film.description,
+        film.releaseYear,
+        film.rentalDuration,
+        film.rentalRate,
+        film.length,
+        film.rating,
+        film.specialFeatures
     );
   }
 }
